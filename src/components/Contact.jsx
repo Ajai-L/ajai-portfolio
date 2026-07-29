@@ -13,7 +13,7 @@ export default function Contact() {
       setStatus('error');
       return;
     }
-    
+
     // Simulate API request
     setStatus('sending');
     setTimeout(() => {
@@ -42,19 +42,19 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 border-t border-zinc-900 bg-zinc-950 relative">
-      {/* Glow backgrounds */}
-      <div className="absolute top-[80%] left-1/2 -translate-x-1/2 w-[35vw] h-[35vw] rounded-full bg-indigo-500/5 blur-[120px] pointer-events-none" />
+    <section id="contact" className="section">
+      {/* Background glow */}
+      <div className="contact-bg-glow" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         {/* Section Heading */}
-        <div className="flex flex-col mb-16 md:mb-20">
+        <div className="section-header">
           <motion.span
             initial={{ opacity: 0, x: -10 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-xs font-mono tracking-widest text-indigo-400 uppercase mb-2"
+            className="section-label"
           >
             04 / Collaboration
           </motion.span>
@@ -63,79 +63,65 @@ export default function Contact() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-3xl sm:text-4xl font-bold tracking-tight text-white"
+            className="section-title"
           >
             Get In Touch
           </motion.h2>
-          <div className="w-12 h-1 bg-gradient-to-r from-sky-400 to-indigo-500 rounded mt-4" />
+          <div className="section-bar" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+        <div className="contact-grid">
           {/* Info Side (Left) */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="lg:col-span-5 flex flex-col justify-between"
+            className="contact-info"
           >
-            <div className="space-y-6">
-              <motion.h3 variants={itemVariants} className="text-2xl font-bold text-white tracking-tight">
+            <div className="contact-info-top">
+              <motion.h3 variants={itemVariants} className="contact-info-heading">
                 Let's construct something impactive together.
               </motion.h3>
-              
-              <motion.p variants={itemVariants} className="text-zinc-400 leading-relaxed text-base">
+              <motion.p variants={itemVariants} className="contact-info-text">
                 Whether you're looking to hire a Software Engineering Intern, need a responsive full-stack developer, or just want to chat about API architectures, my inbox is always open.
               </motion.p>
             </div>
 
             {/* Direct Connect Elements */}
-            <motion.div variants={itemVariants} className="space-y-4 pt-10 lg:pt-0">
-              <h4 className="text-xs font-mono text-zinc-500 uppercase tracking-widest mb-4">Direct Channels</h4>
-              
+            <motion.div variants={itemVariants} className="contact-channels">
+              <h4 className="contact-channels-label">Direct Channels</h4>
+
               {/* Email */}
-              <a
-                href="mailto:ajai.l2024cse@sece.ac.in"
-                className="flex items-center gap-4 p-4 rounded-xl border border-zinc-900 hover:border-zinc-800 bg-zinc-900/10 hover:bg-zinc-900/40 text-zinc-300 hover:text-white transition-all group"
-              >
-                <div className="p-2.5 bg-zinc-900 border border-zinc-800 rounded-lg text-sky-400 group-hover:scale-105 transition-transform">
-                  <Mail className="h-5 w-5" />
+              <a href="mailto:ajai.l2024cse@sece.ac.in" className="contact-channel-link">
+                <div className="contact-channel-icon">
+                  <Mail size={20} />
                 </div>
                 <div>
-                  <span className="text-xs font-mono text-zinc-500 block">Email</span>
-                  <span className="text-sm font-medium">ajai.l2024cse@sece.ac.in</span>
+                  <span className="contact-channel-label">Email</span>
+                  <span className="contact-channel-value">ajai.l2024cse@sece.ac.in</span>
                 </div>
               </a>
 
               {/* GitHub */}
-              <a
-                href="https://github.com/Ajai-L"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 p-4 rounded-xl border border-zinc-900 hover:border-zinc-800 bg-zinc-900/10 hover:bg-zinc-900/40 text-zinc-300 hover:text-white transition-all group"
-              >
-                <div className="p-2.5 bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-400 group-hover:scale-105 transition-transform">
-                  <Github className="h-5 w-5" />
+              <a href="https://github.com/Ajai-L" target="_blank" rel="noopener noreferrer" className="contact-channel-link">
+                <div className="contact-channel-icon">
+                  <Github style={{ width: 20, height: 20 }} />
                 </div>
                 <div>
-                  <span className="text-xs font-mono text-zinc-500 block">GitHub Profile</span>
-                  <span className="text-sm font-medium">github.com/Ajai-L</span>
+                  <span className="contact-channel-label">GitHub Profile</span>
+                  <span className="contact-channel-value">github.com/Ajai-L</span>
                 </div>
               </a>
 
               {/* LinkedIn */}
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 p-4 rounded-xl border border-zinc-900 hover:border-zinc-800 bg-zinc-900/10 hover:bg-zinc-900/40 text-zinc-300 hover:text-white transition-all group"
-              >
-                <div className="p-2.5 bg-zinc-900 border border-zinc-800 rounded-lg text-indigo-400 group-hover:scale-105 transition-transform">
-                  <Linkedin className="h-5 w-5" />
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="contact-channel-link">
+                <div className="contact-channel-icon">
+                  <Linkedin style={{ width: 20, height: 20 }} />
                 </div>
                 <div>
-                  <span className="text-xs font-mono text-zinc-500 block">LinkedIn Connection</span>
-                  <span className="text-sm font-medium">Connect on LinkedIn</span>
+                  <span className="contact-channel-label">LinkedIn Connection</span>
+                  <span className="contact-channel-value">Connect on LinkedIn</span>
                 </div>
               </a>
             </motion.div>
@@ -147,70 +133,60 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7"
           >
-            <form
-              onSubmit={handleSubmit}
-              className="p-6 sm:p-8 rounded-2xl border border-zinc-800/80 bg-zinc-900/10 flex flex-col gap-5 relative overflow-hidden"
-            >
-              <div className="flex items-center gap-3 mb-2">
-                <MessageSquareCode className="h-5 w-5 text-sky-400" />
-                <span className="font-mono text-xs text-zinc-400">Secure Contact Portal</span>
+            <form onSubmit={handleSubmit} className="contact-form">
+              <div className="contact-form-header">
+                <MessageSquareCode size={20} />
+                <span>Secure Contact Portal</span>
               </div>
 
               {/* Name Input */}
-              <div className="flex flex-col gap-2">
-                <label htmlFor="name" className="text-xs font-mono text-zinc-400">
-                  Full Name
-                </label>
+              <div className="form-group">
+                <label htmlFor="contact-name" className="form-label">Full Name</label>
                 <input
                   type="text"
-                  id="name"
+                  id="contact-name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. John Doe"
-                  className="px-4 py-3 bg-zinc-900/60 border border-zinc-800 focus:border-sky-500/50 rounded-xl focus:ring-1 focus:ring-sky-500/50 outline-none text-white text-sm transition-colors"
+                  className="form-input"
                 />
               </div>
 
               {/* Email Input */}
-              <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-xs font-mono text-zinc-400">
-                  Email Address
-                </label>
+              <div className="form-group">
+                <label htmlFor="contact-email" className="form-label">Email Address</label>
                 <input
                   type="email"
-                  id="email"
+                  id="contact-email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="e.g. name@domain.com"
-                  className="px-4 py-3 bg-zinc-900/60 border border-zinc-800 focus:border-sky-500/50 rounded-xl focus:ring-1 focus:ring-sky-500/50 outline-none text-white text-sm transition-colors"
+                  className="form-input"
                 />
               </div>
 
               {/* Message Input */}
-              <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-xs font-mono text-zinc-400">
-                  Message Body
-                </label>
+              <div className="form-group">
+                <label htmlFor="contact-message" className="form-label">Message Body</label>
                 <textarea
-                  id="message"
+                  id="contact-message"
                   rows="4"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Details of your request..."
-                  className="px-4 py-3 bg-zinc-900/60 border border-zinc-800 focus:border-sky-500/50 rounded-xl focus:ring-1 focus:ring-sky-500/50 outline-none text-white text-sm transition-colors resize-none"
+                  className="form-input"
                 />
               </div>
 
-              {/* Form Submission Feedback */}
+              {/* Form Status Feedback */}
               {status === 'success' && (
-                <p className="text-xs text-emerald-400 font-mono">
+                <p className="form-status success">
                   ✓ Message transmitted successfully. I'll get back to you soon!
                 </p>
               )}
               {status === 'error' && (
-                <p className="text-xs text-red-400 font-mono">
+                <p className="form-status error">
                   ✗ Error: Please fill in all fields.
                 </p>
               )}
@@ -219,10 +195,10 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full mt-2 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-zinc-950 font-medium hover:bg-zinc-200 disabled:bg-zinc-700 transition-colors cursor-pointer group"
+                className="form-submit-btn"
               >
                 <span>{status === 'sending' ? 'Transmitting...' : 'Send Message'}</span>
-                <Send className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <Send size={16} />
               </button>
             </form>
           </motion.div>
